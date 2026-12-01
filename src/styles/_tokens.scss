@@ -1,0 +1,185 @@
+// ─────────────────────────────────────────────────────────────
+// Ruvia design tokens: direction A (24 Nov 2026), warmed by theme B the same day.
+// Warm cream pages, deep-Gac maroon for text and every dark area, one red for
+// actions. Dark and light share one hue, so the hero and the shop read as one brand.
+//
+// Colours are named by role. Components and page styles use these
+// (or the --rv-* CSS variables in _base.scss), never new hex values.
+// Contrast is measured against `page` unless noted.
+// ─────────────────────────────────────────────────────────────
+$page: #FBF4EC;          // page background: pith cream
+$card: #FFFBF7;          // cards, panels, drawers (always with a `line` border)
+$line: #EADBCB;          // 1 px borders and dividers (decorative)
+$control-line: #8E7A72;  // form field borders, 3.9:1 on card so fields are findable
+$ink: #3A0E14;           // headings and body text: deep Gac, 15.4:1
+$muted: #7A5A54;         // secondary text, 5.6:1 (5.1:1 on stone, 4.6:1 on apricot)
+$action: #C0122C;        // primary buttons, selected states, cart count (white label 6.2:1, 5.7:1 on page)
+$action-hover: #A50F26;  // hover: darker, white label 7.8:1
+$action-press: #8E0D21;  // press
+$success: #2F6B3E;       // success, in stock, Halal badge, 5.9:1
+$stone: #F3E7DB;         // product image backgrounds: warm stone
+$hero-dark: #2B0A0F;     // deep Gac maroon: Home hero, dark bands and footer
+$hero-glow: #5E1622;     // soft red glow behind the 3D fruit (hero only)
+
+// Colour bands on Home: full-bleed sections, calm then loud then calm.
+$band-apricot: #F8D9BF;  // ink 12.5:1, muted 4.6:1
+$band-orange: #F28A45;   // ink 6.8:1; never white text
+$warning-ink: #6B4A0B;   // text on the amber note, 7.2:1 on warning-bg
+$warning-bg: #FBF1DC;    // health disclaimer and warnings
+$warning-line: #E8D29E;
+
+// Dark scope (hero, dark bands, footer). Text 16.7:1 and muted 9.8:1 on hero-dark.
+$dark-card: #3F1017;
+$dark-line: #5A1E26;
+$dark-ink: #FBF4EC;
+$dark-muted: #D6B8AF;
+
+// ── Bootstrap overrides (must come before Bootstrap is imported) ──
+$enable-dark-mode: true;
+$color-mode-type: data;
+$enable-shadows: false;
+$enable-negative-margins: true;
+
+$primary: $action;
+$secondary: $muted;
+$success: $success;
+$info: #3B6475;
+$warning: #B7791F;
+$danger: $action;
+$light: $stone;
+$dark: $ink;
+
+$body-bg: $page;
+$body-color: $ink;
+$body-secondary-color: $muted;
+$body-tertiary-color: $muted;
+$body-secondary-bg: $stone;
+$body-tertiary-bg: $stone;
+$body-emphasis-color: $ink;
+$border-color: $line;
+$border-color-translucent: $line;
+$headings-color: $ink;
+$link-color: $ink;
+$link-hover-color: $action;
+$link-decoration: underline;
+
+$body-bg-dark: $hero-dark;
+$body-color-dark: $dark-ink;
+$body-secondary-color-dark: $dark-muted;
+$body-tertiary-color-dark: $dark-muted;
+$body-secondary-bg-dark: $dark-card;
+$body-tertiary-bg-dark: $dark-card;
+$body-emphasis-color-dark: $dark-ink;
+$border-color-dark: $dark-line;
+$border-color-translucent-dark: $dark-line;
+$headings-color-dark: $dark-ink;
+$link-color-dark: $dark-ink;
+$link-hover-color-dark: $card;
+
+$font-family-sans-serif: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-family-display: 'Unbounded', 'Onest', system-ui, sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$headings-font-weight: 600;
+$headings-line-height: 1.15;
+$display-font-family: $font-family-display;
+$display-font-weight: 400;
+$font-size-base: 1rem;
+$line-height-base: 1.6;
+$lead-font-size: 1.1875rem;
+$lead-font-weight: 400;
+$small-font-size: .875rem;
+
+// Radius by role: images 12 px, cards 16 px, panels 20 px, buttons and chips round.
+$border-radius: .75rem;
+$border-radius-sm: .5rem;
+$border-radius-lg: 1rem;
+$border-radius-xl: 1.25rem;
+$border-radius-xxl: 1.5rem;
+
+$btn-border-radius: 50rem;
+$btn-border-radius-sm: 50rem;
+$btn-border-radius-lg: 50rem;
+$btn-padding-y: .75rem;
+$btn-padding-x: 1.25rem;
+$btn-padding-y-sm: .5rem;
+$btn-padding-x-sm: 1rem;
+$btn-padding-y-lg: .875rem;
+$btn-padding-x-lg: 1.5rem;
+$btn-font-weight: 600;
+$btn-font-size-lg: 1rem;
+$btn-transition: color .15s ease-out, background-color .15s ease-out, border-color .15s ease-out, transform .1s ease-out;
+
+$input-bg: $card;
+$input-border-color: $control-line;
+$input-color: $ink;
+$input-placeholder-color: $muted;
+$input-padding-y: .75rem;
+$input-padding-x: 1rem;
+$input-border-radius: .75rem;
+$input-border-radius-lg: .75rem;
+$input-focus-border-color: $ink;
+$form-label-font-weight: 500;
+$form-label-margin-bottom: .5rem;
+$form-check-input-border: 1px solid $muted;
+$form-check-input-checked-bg-color: $action;
+$form-check-input-checked-border-color: $action;
+$form-range-thumb-bg: $action;
+$form-range-track-bg: $line;
+$form-valid-color: $success;
+$form-valid-border-color: $success;
+$form-invalid-color: $action;
+$form-invalid-border-color: $action;
+
+$component-active-bg: $action;
+$focus-ring-color: $ink;
+$focus-ring-opacity: 1;
+$focus-ring-width: 2px;
+$focus-ring-blur: 0;
+$input-btn-focus-color: $ink;
+$input-focus-box-shadow: 0 0 0 1px $ink;
+
+$nav-pills-border-radius: 50rem;
+$nav-pills-link-active-bg: $ink;
+$nav-pills-link-active-color: $card;
+
+$progress-height: .25rem;
+$progress-bg: $line;
+$progress-bar-bg: $success;
+$progress-border-radius: 50rem;
+
+$accordion-button-active-bg: transparent;
+$accordion-button-active-color: $ink;
+$accordion-border-color: $line;
+$accordion-bg: transparent;
+$accordion-button-focus-box-shadow: none;
+
+$offcanvas-bg-color: $card;
+$offcanvas-horizontal-width: 420px;
+$offcanvas-transition-duration: .25s;
+$offcanvas-backdrop-bg: $ink;
+$offcanvas-backdrop-opacity: .4;
+$modal-content-bg: $card;
+$modal-content-border-color: $line;
+$modal-backdrop-bg: $ink;
+$modal-backdrop-opacity: .4;
+$modal-transition: transform .3s ease-out;
+$modal-fade-transform: translate(0, 16px);
+
+$table-bg: transparent;
+$table-hover-bg: $stone;
+
+$toast-background-color: $card;
+$toast-border-color: $line;
+$toast-border-radius: 1rem;
+$toast-max-width: 380px;
+
+$breadcrumb-divider: quote('/');
+$breadcrumb-margin-bottom: 0;
+
+$card-bg: $card;
+$card-border-color: $line;
+
+$alert-border-radius: 1rem;
+
+$easing-out: cubic-bezier(.16, 1, .3, 1);
+$easing-inout: cubic-bezier(.65, 0, .35, 1);

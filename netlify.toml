@@ -1,0 +1,28 @@
+# Netlify settings for Ruvia. Works on the Free plan.
+# The shop and Ruvia Admin are static files in dist/; the API is one function
+# (netlify/functions/api) at /api/*; Netlify Database tables come from
+# netlify/database/migrations and are applied on every deploy.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Built files have hashed names, so they can be cached for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

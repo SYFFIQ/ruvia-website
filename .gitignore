@@ -1,0 +1,12 @@
+node_modules
+dist
+*.log
+.DS_Store
+# Local Netlify state and the local database
+.netlify
+# Secrets (see .env.example)
+.env
+.env.*
+!.env.example
+# Personal Claude Code settings
+.claude/settings.local.json
