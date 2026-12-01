@@ -3,6 +3,7 @@ import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { Form, Tab, Tabs } from 'react-bootstrap';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ProductVisual } from '../../components/ProductVisual';
+import { photosFor } from '../../data/photos';
 import type { VisualKind } from '../../data/products';
 import { uid, useAdmin } from '../db';
 import { Icon } from '../icons';
@@ -13,12 +14,16 @@ import type { AdminProduct, DB, ProductStatus } from '../types';
 import { Button, Card, Chip, DataTable, EmptyState, Facts, Field, FormModal, PageHeader, SaveBar, fmtDate, fmtDateTime, money, readImage, req, rm,
   useConfirm, useForm, useSaving, useUnsavedGuard, type BulkAction, type Column, type RowAction, } from '../ui';
 
-const VISUALS: VisualKind[] = ['juice', 'latte', 'powder', 'shot', 'gummies', 'scrub', 'sunscreen', 'serum', 'paste', 'chili', 'ketchup'];
+const VISUALS: VisualKind[] = ['juice', 'latte', 'powder', 'shot', 'gummies', 'scrub', 'sunscreen', 'serum', 'cream', 'paste', 'chili', 'ketchup'];
 
-export function Thumb({ p, size = 44 }: { p: Pick<AdminProduct, 'images' | 'visual' | 'name'>; size?: number }) {
+/** The product's uploaded image, else its shop photo (src/data/photos.ts), else its drawn pack. */
+const imageOf = (p: Pick<AdminProduct, 'images' | 'slug'>) => p.images[0] ?? photosFor(p.slug)[0]?.thumb;
+
+export function Thumb({ p, size = 44 }: { p: Pick<AdminProduct, 'images' | 'visual' | 'name' | 'slug'>; size?: number }) {
+  const img = imageOf(p);
   return (
     <span className="adm-thumb" style={{ width: size, height: size }}>
-      {p.images[0] ? <img src={p.images[0]} alt="" /> : <ProductVisual kind={p.visual} title="" />}
+      {img ? <img src={img} alt="" /> : <ProductVisual kind={p.visual} title="" />}
     </span>
   );
 }
@@ -199,7 +204,7 @@ export function ProductDetail() {
       />
       <div className="adm-grid adm-grid-1-2">
         <Card>
-          <div className="adm-detail-visual">{p.images[0] ? <img src={p.images[0]} alt={p.name} /> : <ProductVisual kind={p.visual} title={p.name} />}</div>
+          <div className="adm-detail-visual">{imageOf(p) ? <img src={p.images[0] ?? photosFor(p.slug)[0].src} alt={p.name} /> : <ProductVisual kind={p.visual} title={p.name} />}</div>
           <Facts items={[
             ['Price', p.salePrice ? <><span className="strike me-1">{rm(p.price)}</span>{rm(p.salePrice)}</> : rm(p.price)],
             ['Stock', inv ? <>{inv.onHand} on hand <Chip>{stockLabel(db, p.id)}</Chip></> : 'Not tracked'],

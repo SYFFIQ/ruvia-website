@@ -72,9 +72,9 @@ npm run build      # typecheck + production build into dist/
 - **Home hero:** drag and fling the 3D Gac fruit, bottles and seeds; click empty space for a shockwave; flip **Gravity** to drop everything, flip it back to float. The scene drifts for a few seconds and then comes to rest on its own.
 - **Find your routine (Home):** three taps (goal, format, budget) pick three products and mark the ones that fit.
 - **Take the label apart (Home):** a still nutrition label with six facts. **Take it apart** drops the rows with physics so you can drag them; **Put it back** reassembles it.
-- **Product cards:** hover for a moment and a **benefits card** pops up over the image, its lines rising one after another with ticks that draw themselves; the image behind swaps to the label view. Keyboard focus shows it too. On phones, tap the leaf button to open it over the whole card and **Close** to put it away. Quick add sits in the corner.
+- **Product cards:** hover for a moment and a **benefits card** pops up over the image, its lines rising one after another with ticks that draw themselves; the image behind swaps to the second photo (or a close-up of the pack). Keyboard focus shows it too. On phones, tap the leaf button to open it over the whole card and **Close** to put it away. Quick add sits in the corner.
 - **Shop:** category pills, goal/price/format filters and sorting re-flow the grid; active filters show as chips with **Clear all**. Prices and stock come live from the database.
-- **Product page:** four gallery views (front, label with ingredients, inside the fruit, in use), pack sizes change the price, and a sticky add bar appears on phones.
+- **Product page:** four gallery views (the product photos, label with ingredients, inside the fruit, in use), pack sizes change the price, and a sticky add bar appears on phones. The serum, sunscreen and moisturiser are real photoshoot pictures (front and close-up); the other products use AI images, marked as such under the gallery.
 - **Add to cart:** the button settles with a tick that draws itself, turns to "Added", a small dot flies to the cart and the mini cart opens. You can't add more than is in stock.
 - **Cart:** remove an item and use **Undo** in the message. Voucher codes `RUVIA10` (10% off) and `PERLIS15` (15% off orders over RM 50) are checked by the store. Free delivery from RM 80.
 - **Checkout:** leave a field to see its error, or submit empty to see the summary at the top. Pick FPX, card or GrabPay; **Pay** saves the order and opens the payment step: Stripe's test page, or the Ruvia test gateway (**Approve** or **Decline**). Declining keeps the cart so you can try again.
@@ -110,6 +110,8 @@ A responsive back office at `/admin.html` where staff create, view, edit and del
 | Tagline ("Grown in Perlis. Made to glow.") | `src/pages/Home.tsx` |
 | Prices, stock, vouchers, delivery fees | Ruvia Admin (the starting values are in `src/data/products.ts` and `src/admin/seed.ts`) |
 | Product descriptions, benefits, pack sizes | `src/data/products.ts` (names, prices and descriptions can also be edited in the admin) |
+| Product photos | `src/assets/products` (square WebP, 540 and up to 1080 px) and the list in `src/data/photos.ts`; a product without photos shows its drawn pack |
+| A new or reworded product for a store that's already running | Change `src/data/products.ts`, then list it in `ADDED_LATER` (new, with opening stock) or `REWORDED` (with its old wording) in `netlify/functions/api/seed.ts`. The API applies each change to the database once and logs it as System; reworded fields that staff already edited are kept |
 | Recipes | `src/data/recipes.ts` |
 | Team photos | `src/pages/About.tsx` (currently initials) |
 | Halal / myGAP logos, contact details, policies | `src/components/Footer.tsx`, `src/pages/Help.tsx` |

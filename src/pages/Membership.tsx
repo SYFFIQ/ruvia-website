@@ -135,7 +135,7 @@ export default function Membership() {
             return (
               <div key={x.t} className="col-md-4">
                 <Link to={`/product/${pr.slug}`} className="promo-card">
-                  <VisualFrame kind={pr.visual} bundle={bundleKinds(pr)} title={pr.name} />
+                  <VisualFrame kind={pr.visual} bundle={bundleKinds(pr)} title={pr.name} slug={pr.slug} />
                   <div className="p-2 pt-3">
                     <h3 className="h5 mb-1">{x.t}</h3>
                     <p className="small text-muted-2 mb-0">{x.n}</p>
@@ -151,7 +151,7 @@ export default function Membership() {
         <div className="panel">
           <div className="row g-4 align-items-center">
             <div className="col-md-4 col-lg-3">
-              <VisualFrame kind={prize.visual} bundle={bundleKinds(prize)} title={prize.name} />
+              <VisualFrame kind={prize.visual} bundle={bundleKinds(prize)} title={prize.name} slug={prize.slug} />
             </div>
             <div className="col-md-8 col-lg-9">
               <h2><SplitText text="Monthly lucky draw" /></h2>

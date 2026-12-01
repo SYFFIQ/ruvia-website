@@ -71,7 +71,7 @@ export function MiniCart() {
                     transition={{ duration: 0.25, ease: 'easeOut' }}
                     className={`mini-item overflow-hidden ${l.key === lastAdded ? 'is-new' : ''}`}
                   >
-                    <VisualFrame kind={l.product.visual} bundle={bundleKinds(l.product)} title={l.product.name} />
+                    <VisualFrame kind={l.product.visual} bundle={bundleKinds(l.product)} title={l.product.name} slug={l.product.slug} sizes="80px" />
                     <div>
                       <Link to={`/product/${l.slug}`} className="text-ink text-decoration-none fw-semibold" onClick={() => setMiniOpen(false)}>
                         {l.product.name}
@@ -88,7 +88,7 @@ export function MiniCart() {
               </AnimatePresence>
             </div>
             <div className="rv-card mt-4 d-flex align-items-center gap-3">
-              <div style={{ width: 56 }}><VisualFrame kind={suggestion.visual} title={suggestion.name} /></div>
+              <div style={{ width: 56 }}><VisualFrame kind={suggestion.visual} title={suggestion.name} slug={suggestion.slug} sizes="56px" /></div>
               <div className="flex-grow-1">
                 <div className="small text-muted-2">Pairs well</div>
                 <div className="fw-semibold">{suggestion.name}</div>
@@ -166,7 +166,7 @@ export function SearchOverlay() {
               <div className="d-grid gap-1">
                 {results.map((p) => (
                   <a key={p.slug} href={`#/product/${p.slug}`} onClick={(e) => { e.preventDefault(); go(`/product/${p.slug}`); }} className="search-result">
-                    <VisualFrame kind={p.visual} bundle={bundleKinds(p)} title={p.name} />
+                    <VisualFrame kind={p.visual} bundle={bundleKinds(p)} title={p.name} slug={p.slug} sizes="120px" />
                     <span>
                       <span className="d-block fw-semibold">{p.name}</span>
                       <span className="small text-muted-2">{p.short}</span>

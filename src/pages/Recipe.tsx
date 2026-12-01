@@ -124,7 +124,7 @@ export default function RecipePage() {
                     <li key={p.slug}>
                       <label className={`sr-item ${on ? 'active' : ''}`}>
                         <input type="checkbox" className="form-check-input" checked={on} onChange={() => setPicked((x) => (on ? x.filter((s) => s !== p.slug) : [...x, p.slug]))} />
-                        <div style={{ width: 52 }}><VisualFrame kind={p.visual} title={p.name} /></div>
+                        <div style={{ width: 52 }}><VisualFrame kind={p.visual} title={p.name} slug={p.slug} sizes="80px" /></div>
                         <span className="flex-grow-1">
                           <span className="d-block fw-semibold small">{p.name}</span>
                           <span className="small text-muted-2">{i.optional ? 'Optional, for a deeper colour' : 'Needed for this recipe'}</span>

@@ -71,7 +71,7 @@ export function FlightLayer() {
         set(null);
       }}
     >
-      <VisualFrame kind={f.kind} bundle={f.bundle} className="h-100" />
+      <VisualFrame kind={f.kind} bundle={f.bundle} className="h-100" slug={f.slug} title="" sizes="50vw" />
     </motion.div>
   );
 }

@@ -1,15 +1,16 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import type { VisualKind } from '../data/products';
+import { photosFor } from '../data/photos';
 
-// Packaging illustrations drawn in SVG so the shop has consistent,
-// crisp product imagery without photos. Each pack shares one light model:
-// a cylindrical shade overlay + a glass highlight.
+// Packaging illustrations drawn in SVG, used where a product has no photo
+// (src/data/photos.ts). Each pack shares one light model: a cylindrical
+// shade overlay + a glass highlight.
 
 const C = { seed: '#130a09', husk: '#2a1916', aril: '#be1e32', rind: '#ff8b3d', pith: '#f5e6d8', leaf: '#8db58f' };
 
 const LABEL: Record<VisualKind, string> = {
   juice: 'Passion Blend', latte: 'Plant Latte', powder: 'Nano Powder', shot: 'PURE', gummies: 'Gummies', scrub: 'Seed Scrub',
-  sunscreen: 'SPF 50+', serum: 'Serum', paste: 'Fruit Paste', chili: 'Chili Sauce', ketchup: 'Ketchup',
+  sunscreen: 'SPF 50', serum: 'Serum', cream: 'Water Cream', paste: 'Fruit Paste', chili: 'Chili Sauce', ketchup: 'Ketchup',
 };
 
 function Brand({ x, y, color = C.seed, size = 6.5 }: { x: number; y: number; color?: string; size?: number }) {
@@ -152,7 +153,7 @@ function Pack({ kind, id }: { kind: VisualKind; id: string }) {
           {Array.from({ length: 13 }).map((_, i) => <rect key={i} x={63 + i * 6} y="25" width="1.5" height="10" fill="#000" opacity=".15" />)}
           <circle cx="100" cy="78" r="15" fill={C.rind} />
           <circle cx="100" cy="78" r="22" fill="none" stroke={C.rind} strokeOpacity=".4" strokeDasharray="2 4" />
-          <text x="100" y="124" textAnchor="middle" fontFamily="Unbounded, sans-serif" fontWeight="500" fontSize="15" letterSpacing="-.8" fill={C.aril}>SPF 50+</text>
+          <text x="100" y="124" textAnchor="middle" fontFamily="Unbounded, sans-serif" fontWeight="500" fontSize="15" letterSpacing="-.8" fill={C.aril}>SPF 50</text>
           <Brand x={100} y={142} size={7} />
           <text x="100" y="156" textAnchor="middle" fontFamily="Onest, sans-serif" fontSize="6.5" fill={C.husk}>mineral · lycopene</text>
           <rect x="68" y="196" width="64" height="32" rx="10" fill={C.rind} />
@@ -174,6 +175,21 @@ function Pack({ kind, id }: { kind: VisualKind; id: string }) {
           <Brand x={100} y={180} size={6.5} />
           <Name x={100} y={196} size={10}>Serum</Name>
           <rect x="70" y="116" width="5" height="100" rx="2.5" fill="#fff" opacity=".25" />
+        </g>
+      );
+    case 'cream':
+      return (
+        <g>
+          <rect x="44" y="134" width="112" height="94" rx="14" fill={C.pith} />
+          <path d="M44 196h112v18a14 14 0 0 1-14 14H58a14 14 0 0 1-14-14z" fill={C.rind} />
+          <rect x="44" y="134" width="112" height="94" rx="14" fill={cyl} />
+          <rect x="40" y="104" width="120" height="34" rx="8" fill="#cfc6bd" />
+          <rect x="40" y="104" width="120" height="34" rx="8" fill={cyl} opacity=".8" />
+          <rect x="40" y="132" width="120" height="4" fill={C.husk} opacity=".5" />
+          <MiniMark cx={100} cy={152} r={4.5} />
+          <Brand x={100} y={168} size={6.5} />
+          <Name x={100} y={184} size={9}>Water Cream</Name>
+          <text x="100" y="210" textAnchor="middle" fontFamily="Onest, sans-serif" fontWeight="600" fontSize="7" fill={C.seed}>50 g</text>
         </g>
       );
     case 'paste': {
@@ -278,7 +294,12 @@ export function ProductVisual({ kind, bundle, title }: { kind: VisualKind; bundl
   );
 }
 
-/** Product image on neutral stone, with a soft floor shadow. No cursor light or glow. */
+/**
+ * Product image on neutral stone. With a `slug` that has photos, it shows photo
+ * number `view` (a close-up of the first one with `zoom`, or when there's no such photo);
+ * otherwise the SVG pack with a soft floor shadow. No cursor light or glow.
+ * `title` is the alt text ('' for decorative); without it, a photo describes itself.
+ */
 export function VisualFrame({
   kind,
   bundle,
@@ -286,6 +307,11 @@ export function VisualFrame({
   className = '',
   style,
   children,
+  slug,
+  view = 0,
+  zoom = false,
+  sizes = '(min-width: 992px) 25vw, 50vw',
+  priority = false,
 }: {
   kind: VisualKind;
   bundle?: VisualKind[];
@@ -293,7 +319,34 @@ export function VisualFrame({
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
+  slug?: string;
+  view?: number;
+  zoom?: boolean;
+  sizes?: string;
+  priority?: boolean;
 }) {
+  const photos = photosFor(slug);
+  const photo = photos[view] ?? photos[0];
+  if (photo) {
+    const closeup = zoom || (view > 0 && !photos[view]);
+    return (
+      <div className={`visual-frame has-photo ${closeup ? 'photo-closeup' : ''} ${className}`} style={style}>
+        <img
+          className="visual-photo"
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes={sizes}
+          alt={title ?? photo.alt}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          decoding="async"
+          draggable={false}
+          style={{ objectPosition: photo.position, transformOrigin: closeup ? photo.focus : undefined }}
+        />
+        {children}
+      </div>
+    );
+  }
   return (
     <div className={`visual-frame ${className}`} style={style}>
       <span className="visual-shadow" />

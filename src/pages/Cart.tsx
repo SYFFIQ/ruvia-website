@@ -92,7 +92,7 @@ export default function Cart() {
                     className="cart-row"
                   >
                     <Link to={`/product/${l.slug}`} className="cart-thumb" aria-label={l.product.name}>
-                      <VisualFrame kind={l.product.visual} bundle={bundleKinds(l.product)} title={l.product.name} />
+                      <VisualFrame kind={l.product.visual} bundle={bundleKinds(l.product)} title={l.product.name} slug={l.product.slug} sizes="120px" />
                     </Link>
                     <div className="cart-main">
                       <Link to={`/product/${l.slug}`} className="text-ink text-decoration-none fw-semibold fs-5">{l.product.name}</Link>

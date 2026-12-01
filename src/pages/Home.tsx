@@ -16,6 +16,7 @@ import { Marquee, ParallaxMedia, PinnedTrack, SplitText } from '../components/Mo
 import { IconCheck, IconClock, IconGrab, IconLeaf, IconShield, IconStar, IconUsers } from '../components/Icons';
 import { useCoarsePointer, useMedia, useReducedMotion } from '../lib/env';
 import { useCatalogue } from '../data/catalogue';
+import { CATEGORY_PHOTO } from '../data/photos';
 
 const HeroField = lazy(() => import('../three/HeroField'));
 
@@ -81,7 +82,7 @@ function Hero() {
             </div>
             <div className="hero-card pe-auto">
               <div style={{ width: 64 }}>
-                <VisualFrame kind="shot" title={shot.name} />
+                <VisualFrame kind="shot" title={shot.name} slug={shot.slug} sizes="80px" />
               </div>
               <div className="flex-grow-1">
                 <div className="small text-muted-2">Bestseller</div>
@@ -148,7 +149,7 @@ function Categories() {
             const k = kindsFor(c.visual);
             return (
               <Link key={c.id} to={`/shop?cat=${c.id}`} className="cat-tile" data-cursor="Shop">
-                <VisualFrame kind={k.kind} bundle={k.bundle} title="" />
+                <VisualFrame kind={k.kind} bundle={k.bundle} title="" slug={CATEGORY_PHOTO[c.id]} sizes="(min-width: 992px) 20vw, 33vw" />
                 <span className="cat-name">{c.name}</span>
                 <span className="cat-count">{count(c.id)} {c.id === 'bundles' ? 'bundles' : 'products'}</span>
               </Link>
@@ -171,7 +172,7 @@ const GOAL_OPTS: { id: Goal; label: string }[] = [
 const FORMAT_OPTS: { id: Format; label: string; kinds: VisualKind[] }[] = [
   { id: 'drink', label: 'Drink', kinds: ['juice', 'latte', 'shot', 'powder'] },
   { id: 'gummy', label: 'Gummy', kinds: ['gummies'] },
-  { id: 'skin', label: 'Skincare', kinds: ['serum', 'sunscreen', 'scrub'] },
+  { id: 'skin', label: 'Skincare', kinds: ['serum', 'cream', 'sunscreen', 'scrub'] },
   { id: 'kitchen', label: 'Sauce or paste', kinds: ['paste', 'chili', 'ketchup'] },
 ];
 const BUDGET_OPTS = [
@@ -233,7 +234,7 @@ function FindRoutine() {
                   const price = fromPrice(p);
                   return (
                     <li key={p.slug} className="quiz-pick">
-                      <div style={{ width: 72 }} className="flex-shrink-0"><VisualFrame kind={p.visual} title={p.name} /></div>
+                      <div style={{ width: 72 }} className="flex-shrink-0"><VisualFrame kind={p.visual} title={p.name} slug={p.slug} sizes="80px" /></div>
                       <div className="flex-grow-1">
                         {fit && <span className="badge-fit mb-1 d-inline-block">Fits you</span>}
                         <Link to={`/product/${p.slug}`} className="d-block fw-semibold">{p.name}</Link>
@@ -266,7 +267,7 @@ function Bundles() {
           {bundles.map((b) => (
             <div key={b.slug} className="col-md-4">
               <article className="bundle-card" data-cursor="View">
-                <VisualFrame kind={b.visual} bundle={bundleKinds(b)} title={b.name} />
+                <VisualFrame kind={b.visual} bundle={bundleKinds(b)} title={b.name} slug={b.slug} sizes="(min-width: 768px) 33vw, 100vw" />
                 <div className="p-2 pt-3 p-lg-3">
                   <div className="d-flex justify-content-between align-items-start gap-3">
                     <h3 className="h5 mb-1">
@@ -378,7 +379,7 @@ function CookWithGac() {
 // ── 9. Reviews: three, with product names, marked as samples ──
 const REVIEWS = [
   { q: 'I keep a PURE shot in my bag for the 3pm slump. Tastes like passion fruit with an earthy finish, not medicine.', who: 'Shah Alam', p: 'pure-rtd-shots' },
-  { q: 'Two months of the serum at night and my skin looks calmer. Fragrance-free was the reason I tried it.', who: 'Johor Bahru', p: 'revitalizing-anti-aging-serum' },
+  { q: 'Two months of the Glow Serum, morning and night, and my skin looks brighter. It sinks in fast in our heat.', who: 'Johor Bahru', p: 'revitalizing-anti-aging-serum' },
   { q: 'Made Xôi Gấc for Hari Raya open house with the paste. No scraping fruit, same red colour my grandmother got.', who: 'Kangar', p: 'gac-fruit-paste' },
 ];
 

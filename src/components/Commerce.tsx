@@ -157,10 +157,10 @@ export function ProductCard({ p }: { p: Product }) {
     <motion.article className={`product-card ${tips ? 'tips-open' : ''}`} onPanEnd={pan} onPointerLeave={() => setView(0)}>
       <div className="pc-media" ref={media}>
         <div className={`pc-img ${view === 0 ? '' : 'is-hidden'} main`}>
-          <VisualFrame kind={p.visual} bundle={bundleKinds(p)} title={p.name} />
+          <VisualFrame kind={p.visual} bundle={bundleKinds(p)} title={p.name} slug={p.slug} />
         </div>
         <div className={`pc-img ${view === 1 ? '' : 'is-hidden'} alt`} aria-hidden>
-          <VisualFrame kind={p.visual} bundle={bundleKinds(p)} className="closeup" />
+          <VisualFrame kind={p.visual} bundle={bundleKinds(p)} className="closeup" slug={p.slug} view={1} title="" />
         </div>
         <div className="pc-dots" role="group" aria-label={`${p.name} images`}>
           {views.map((v, i) => (

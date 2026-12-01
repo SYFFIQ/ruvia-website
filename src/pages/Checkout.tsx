@@ -285,7 +285,7 @@ export default function Checkout() {
                   {c.lines.map((l) => (
                     <li key={l.key} className="d-flex align-items-center gap-3 mb-2">
                       <div style={{ width: 56 }} className="position-relative">
-                        <VisualFrame kind={l.product.visual} bundle={bundleKinds(l.product)} title={l.product.name} />
+                        <VisualFrame kind={l.product.visual} bundle={bundleKinds(l.product)} title={l.product.name} slug={l.product.slug} sizes="80px" />
                         <span className="qty-badge">{l.qty}</span>
                       </div>
                       <span className="flex-grow-1 small">

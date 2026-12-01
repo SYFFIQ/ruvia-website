@@ -12,6 +12,7 @@ import { recipesUsing } from '../data/recipes';
 import { useCart, useUI } from '../state/store';
 import { AddButton, Fade, ProductCard, Qty, STOCK_CLASS, Stars, bundleKinds, ratingBars, stockNote } from '../components/Commerce';
 import { VisualFrame } from '../components/ProductVisual';
+import { photosFor } from '../data/photos';
 import { flightFor, landFlight } from '../components/SharedFlight';
 import { GacHalf } from '../components/GacFruitArt';
 import { PlateArt } from '../components/RecipeArt';
@@ -39,8 +40,8 @@ function useCutoff() {
   return { text: h ? `${h} h ${m} min` : `${m} min`, arrive: arrive.toLocaleDateString('en-MY', { weekday: 'long', day: 'numeric', month: 'short' }) };
 }
 
-const VIEWS = ['Front', 'Label', 'Inside', 'In use'] as const;
-type View = (typeof VIEWS)[number];
+/** Views after the product's photos (or its drawn pack, "Front"). */
+const MORE_VIEWS = ['Label', 'Inside', 'In use'];
 
 function LabelView({ p }: { p: Product }) {
   return (
@@ -54,25 +55,33 @@ function LabelView({ p }: { p: Product }) {
   );
 }
 
-/** Four views with thumbnails (dots and swipe on phones). Image change is a 200 ms crossfade. */
+/**
+ * Four views with thumbnails (dots and swipe on phones): the product's photos (or its
+ * drawn pack), then the label, the fruit inside and a dish. Image change is a 200 ms crossfade.
+ */
 function Gallery({ p }: { p: Product }) {
-  const [view, setView] = useState<View>('Front');
+  const photos = photosFor(p.slug);
+  const shots = photos.length ? photos.map((ph) => ph.label) : ['Front'];
+  const views = [...shots, ...MORE_VIEWS].slice(0, 4);
+  const [picked, setView] = useState(views[0]);
+  const view = views.includes(picked) ? picked : views[0];
+  const shot = shots.indexOf(view); // -1 for the label, inside and dish views
   const [zoom, setZoom] = useState(false);
   const [origin, setOrigin] = useState('50% 50%');
   const coarse = useCoarsePointer();
   const reduced = useReducedMotion();
   const recipe = recipesUsing(p.bundle?.[0] ?? p.slug)[0];
   const palette = recipe?.palette ?? (['#d9381e', '#f5e6d8', '#8db58f'] as [string, string, string]);
-  const idx = VIEWS.indexOf(view);
+  const idx = views.indexOf(view);
   const move = (e: PointerEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     setOrigin(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`);
   };
   const pan = (_: unknown, info: PanInfo) => {
     if (Math.abs(info.offset.x) < 40 || Math.abs(info.offset.y) > Math.abs(info.offset.x)) return;
-    setView(VIEWS[Math.max(0, Math.min(VIEWS.length - 1, idx + (info.offset.x < 0 ? 1 : -1)))]);
+    setView(views[Math.max(0, Math.min(views.length - 1, idx + (info.offset.x < 0 ? 1 : -1)))]);
   };
-  const zoomable = view === 'Front' && !coarse && !reduced;
+  const zoomable = shot >= 0 && !coarse && !reduced;
   // A picture flying in from a product card lands here; the real one shows when it arrives.
   const main = useRef<HTMLDivElement>(null);
   const [waiting, setWaiting] = useState(() => flightFor(p.slug));
@@ -108,7 +117,9 @@ function Gallery({ p }: { p: Product }) {
             transition={{ duration: 0.2, ease: 'easeOut' }}
           >
             <div className="h-100" style={{ transform: zoom && zoomable ? 'scale(1.8)' : 'none', transformOrigin: origin, transition: 'transform .25s ease-out' }}>
-              {view === 'Front' && <VisualFrame kind={p.visual} bundle={bundleKinds(p)} className="h-100" />}
+              {shot >= 0 && (
+                <VisualFrame kind={p.visual} bundle={bundleKinds(p)} className="h-100" slug={p.slug} view={shot} title="" sizes="(min-width: 992px) 45vw, 100vw" priority={shot === 0} />
+              )}
               {view === 'Label' && <LabelView p={p} />}
               {view === 'Inside' && <div className="visual-frame h-100"><GacHalf size={300} /></div>}
               {view === 'In use' && <PlateArt palette={palette} seed={4} label="" />}
@@ -117,10 +128,10 @@ function Gallery({ p }: { p: Product }) {
         </AnimatePresence>
       </motion.div>
       <div className="gallery-thumbs d-none d-md-grid" role="tablist" aria-label="Product images">
-        {VIEWS.map((v) => (
+        {views.map((v) => (
           <button key={v} type="button" role="tab" aria-selected={view === v} className={`gallery-thumb ${view === v ? 'active' : ''}`} onClick={() => setView(v)}>
-            {v === 'Front' && <VisualFrame kind={p.visual} bundle={bundleKinds(p)} />}
-            {v === 'Label' && <VisualFrame kind={p.visual} bundle={bundleKinds(p)} className="closeup" />}
+            {shots.includes(v) && <VisualFrame kind={p.visual} bundle={bundleKinds(p)} slug={p.slug} view={shots.indexOf(v)} title="" sizes="140px" />}
+            {v === 'Label' && <VisualFrame kind={p.visual} bundle={bundleKinds(p)} className="closeup" slug={p.slug} zoom title="" sizes="140px" />}
             {v === 'Inside' && <div className="visual-frame"><GacHalf size={70} /></div>}
             {v === 'In use' && <PlateArt palette={palette} seed={4} label="" />}
             <span className="thumb-label">{v}</span>
@@ -128,10 +139,11 @@ function Gallery({ p }: { p: Product }) {
         ))}
       </div>
       <div className="gallery-dots d-md-none" role="tablist" aria-label="Product images">
-        {VIEWS.map((v) => (
+        {views.map((v) => (
           <button key={v} type="button" role="tab" aria-selected={view === v} aria-label={`${v} view`} onClick={() => setView(v)} />
         ))}
       </div>
+      {photos[0]?.note && <p className="gallery-note">{photos[0].note}</p>}
     </div>
   );
 }
@@ -324,10 +336,10 @@ export default function ProductPage() {
             <h2 className="h3 mb-3">Pairs well with</h2>
             <div className="row g-4 align-items-center">
               <div className="col-lg-7 fbt-row">
-                <div className="fbt-item"><VisualFrame kind={p.visual} bundle={bundleKinds(p)} title={p.name} /><span>{p.name}</span></div>
+                <div className="fbt-item"><VisualFrame kind={p.visual} bundle={bundleKinds(p)} title="" slug={p.slug} sizes="150px" /><span>{p.name}</span></div>
                 <span className="fbt-plus" aria-hidden>+</span>
                 <div className="fbt-item">
-                  <VisualFrame kind={pair.visual} bundle={bundleKinds(pair)} title={pair.name} />
+                  <VisualFrame kind={pair.visual} bundle={bundleKinds(pair)} title="" slug={pair.slug} sizes="150px" />
                   <Form.Check id="fbt-pair" type="checkbox" checked={withPair} onChange={() => setWithPair((v) => !v)} label={<>{pair.name} <span className="text-muted-2 fw-normal">{formatRM(pair.price)}</span></>} />
                 </div>
               </div>
@@ -424,7 +436,7 @@ export default function ProductPage() {
             exit={reduced ? { opacity: 0 } : { y: '100%' }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
           >
-            <div style={{ width: 44 }}><VisualFrame kind={p.visual} bundle={bundleKinds(p)} title={p.name} /></div>
+            <div style={{ width: 44 }}><VisualFrame kind={p.visual} bundle={bundleKinds(p)} title="" slug={p.slug} sizes="56px" /></div>
             <div className="me-auto">
               <div className="fw-semibold small">{p.name}</div>
               <Fade value={unit} className="price">{formatRM(unit)}</Fade>

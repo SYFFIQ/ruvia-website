@@ -64,8 +64,8 @@
     transform: translateY(-3px);
     box-shadow: 0 14px 28px -18px var(--rv-shade);
   }
-  .visual-float, .recipe-img > * { transition: scale .4s var(--ease-out); }
-  :is(.product-card, .cat-tile, .bundle-card, .quiz-pick, .hero-card):hover .visual-float,
+  .visual-float, .visual-photo, .recipe-img > * { transition: scale .4s var(--ease-out); }
+  :is(.product-card, .cat-tile, .bundle-card, .quiz-pick, .hero-card):hover :is(.visual-float, .visual-photo),
   .recipe-tile:hover .recipe-img > * { scale: 1.04; }
 
   .section-head > a:hover::after,

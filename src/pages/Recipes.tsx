@@ -71,7 +71,7 @@ export default function Recipes() {
                       <span className="d-inline-flex align-items-center gap-1"><IconStar width={14} className="text-ink" /> {r.rating}</span>
                     </div>
                     <div className="uses-row">
-                      <div style={{ width: 44 }}><VisualFrame kind={main.visual} title={main.name} /></div>
+                      <div style={{ width: 44 }}><VisualFrame kind={main.visual} title={main.name} slug={main.slug} sizes="80px" /></div>
                       <span className="small flex-grow-1">Uses <Link to={`/product/${main.slug}`}>{main.name}</Link></span>
                       <button
                         type="button"
@@ -94,7 +94,7 @@ export default function Recipes() {
       <section className="section-sm container-wide">
         <div className="panel">
             <div className="row g-4 align-items-center">
-              <div className="col-md-3"><VisualFrame kind={trio.visual} bundle={bundleKinds(trio)} title={trio.name} /></div>
+              <div className="col-md-3"><VisualFrame kind={trio.visual} bundle={bundleKinds(trio)} title={trio.name} slug={trio.slug} /></div>
               <div className="col-md-6">
                 <h2 className="h4">Cook every recipe: get the Kitchen Trio</h2>
                 <p className="text-muted-2 mb-0">Gac Fruit Paste, Antioxidant Chili Sauce and Lycopene-Rich Ketchup. Save {formatRM(trio.compareAt! - trio.price)} versus buying separately.</p>

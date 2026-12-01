@@ -137,7 +137,7 @@ function CompareBar({ label, base, times }: { label: string; base: string; times
 
 const BENEFITS = [
   { icon: IconEye, t: 'Eye health', b: 'Beta-carotene helps maintain healthy eyes and supports them through long days of screen time.', try: 'Antioxidant Gummies, Gac & Passion Fruit Blend', to: '/shop?cat=supplements' },
-  { icon: IconSun, t: 'Skin & anti-aging', b: 'Lycopene helps neutralise free radicals from UV exposure and supports skin elasticity, inside and out.', try: 'Anti-Aging Serum, SPF 50+ Sunscreen', to: '/shop?cat=skincare' },
+  { icon: IconSun, t: 'Skin & anti-aging', b: 'Lycopene helps neutralise free radicals from UV exposure and supports skin elasticity, inside and out.', try: 'Glow Serum, Radiance Moisturiser, SPF 50 Sunscreen', to: '/shop?cat=skincare' },
   { icon: IconBolt, t: 'Immunity & energy', b: 'Antioxidants plus Vitamin C and E support your immune system and help with everyday tiredness.', try: 'PURE RTD Shots, Plant-Based Latte', to: '/product/pure-rtd-shots' },
 ];
 
@@ -145,7 +145,7 @@ const USES = [
   { icon: IconDrop, t: 'Drink it', b: 'PURE RTD Shots, Gac & Passion Fruit Blend, Plant-Based Latte', to: '/shop?cat=food-beverage' },
   { icon: IconSpark, t: 'Mix it', b: 'Stir Gac Nano Powder into smoothies, water or batter', to: '/product/gac-nano-powder' },
   { icon: IconPan, t: 'Cook with it', b: 'Fruit Paste, Chili Sauce and Ketchup, with a recipe for each', to: '/recipes' },
-  { icon: IconSun, t: 'Apply it', b: 'Anti-Aging Serum, SPF 50+ Sunscreen, Exfoliating Scrub', to: '/shop?cat=skincare' },
+  { icon: IconSun, t: 'Apply it', b: 'Glow Serum, Radiance Moisturiser, SPF 50 Sunscreen, Exfoliating Scrub', to: '/shop?cat=skincare' },
 ];
 
 export default function Gac101() {

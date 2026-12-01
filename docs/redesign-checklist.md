@@ -221,7 +221,7 @@ The site was built dark, so switching needs more than new token values. Counts b
 **Imagery**
 
 - [x] **P2** Three images per product (front, label or ingredients, in use) for the card hover and the product gallery.
-- [ ] **P3** Swap illustrations for real product photos when the group has them.
+- [x] **P3** Swap illustrations for real product photos when the group has them. (Real photos for the serum, sunscreen and moisturiser; AI images for the rest, marked under the gallery.)
 
 ## Global components
 

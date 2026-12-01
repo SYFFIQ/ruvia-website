@@ -4,7 +4,7 @@
 export type CategoryId = 'food-beverage' | 'supplements' | 'skincare' | 'cooking' | 'bundles';
 export type Goal = 'skin' | 'eyes' | 'energy' | 'cooking' | 'uv';
 export type VisualKind =
-  | 'juice' | 'latte' | 'powder' | 'shot' | 'gummies' | 'scrub' | 'sunscreen' | 'serum' | 'paste' | 'chili' | 'ketchup';
+  | 'juice' | 'latte' | 'powder' | 'shot' | 'gummies' | 'scrub' | 'sunscreen' | 'serum' | 'cream' | 'paste' | 'chili' | 'ketchup';
 
 export interface Pack { id: string; label: string; price: number }
 
@@ -32,7 +32,7 @@ export interface Product {
 export const CATEGORIES: { id: CategoryId; name: string; blurb: string; visual: VisualKind | 'bundle' }[] = [
   { id: 'food-beverage', name: 'Food & Beverage', blurb: 'Cold-pressed blends, a dairy-free latte and freeze-dried powder for everyday drinks.', visual: 'juice' },
   { id: 'supplements', name: 'Supplements', blurb: 'Concentrated shots and gummies for eyes, skin and daily energy.', visual: 'shot' },
-  { id: 'skincare', name: 'Skincare & Beauty', blurb: 'Lycopene serum, mineral sunscreen and a seed scrub made from the whole fruit.', visual: 'serum' },
+  { id: 'skincare', name: 'Skincare & Beauty', blurb: 'A glow serum, a water-cream moisturiser, SPF 50 sunscreen and a seed scrub, all made with Gac.', visual: 'serum' },
   { id: 'cooking', name: 'Cooking Essentials', blurb: 'Paste, sauce and ketchup that add colour and nutrients to the food you already cook.', visual: 'paste' },
   { id: 'bundles', name: 'Bundles', blurb: 'Sets built around a routine, priced lower than buying each item.', visual: 'bundle' },
 ];
@@ -182,11 +182,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'spf-50-sunscreen',
-    name: 'SPF 50+ Sunscreen',
+    name: 'Gac Fruit Sunscreen SPF 50',
     category: 'skincare',
-    short: 'Broad-spectrum mineral sunscreen with lycopene',
+    short: 'Broad-spectrum SPF 50 PA++++ with niacinamide',
     description: [
-      'A lightweight mineral sunscreen with SPF 50+ and Gac lycopene. Leaves no white cast on most skin tones.',
+      'A daily facial sunscreen with broad-spectrum SPF 50 PA++++. A physical, antioxidant-rich cream with niacinamide and Gac fruit.',
       'Made for Malaysian heat: it dries quickly and stays put through humidity.',
     ],
     price: 55,
@@ -194,31 +194,51 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviews: 132,
     visual: 'sunscreen',
-    benefits: ['SPF 50+ broad-spectrum', 'Lycopene for free-radical defence', 'No white cast'],
-    howToUse: 'Apply generously 15 minutes before sun exposure. Reapply every 2 hours.',
-    ingredients: 'Zinc oxide, titanium dioxide, Gac seed oil, lycopene, aloe vera, vitamin E.',
+    benefits: ['Broad-spectrum SPF 50 PA++++', 'Physical filter with niacinamide', 'Helps prevent sun damage', 'Hydrates while it protects'],
+    howToUse: 'Apply generously as the last step of your morning routine, 15 minutes before sun exposure. Reapply every 2 hours.',
+    ingredients: 'Zinc oxide, titanium dioxide, niacinamide, Gac seed oil, lycopene, aloe vera, vitamin E.',
     size: '50 ml',
-    pairsWith: ['revitalizing-anti-aging-serum', 'gentle-exfoliating-scrub'],
+    pairsWith: ['gac-radiance-moisturiser', 'revitalizing-anti-aging-serum'],
   },
   {
     slug: 'revitalizing-anti-aging-serum',
-    name: 'Revitalizing Anti-Aging Serum',
+    name: 'Gac Fruit Glow Serum',
     category: 'skincare',
-    short: '30 ml lycopene and Vitamin E facial serum',
+    short: 'Brightening and hydrating serum, rich in vitamins C and E',
     description: [
-      'A lightweight facial serum with Gac lycopene and Vitamin E to support firmer-looking skin.',
-      'Two drops at night, pressed in after cleansing.',
+      'A daily facial serum made with Gac fruit and rich in vitamins C and E. It brightens and hydrates for radiant-looking skin.',
+      'Press a few drops in after cleansing, then seal it in with the Gac Radiance Moisturiser.',
     ],
     price: 89,
     goals: ['skin'],
     rating: 4.9,
     reviews: 241,
     visual: 'serum',
-    benefits: ['Lycopene helps neutralise free radicals', 'Vitamin E for moisture', 'Fragrance-free'],
-    howToUse: 'Press 2–3 drops onto clean skin each evening. Follow with moisturiser.',
-    ingredients: 'Aqua, Gac aril extract, squalane, tocopherol (vitamin E), hyaluronic acid.',
+    benefits: ['Rich in vitamins C and E', 'Brightens and hydrates', 'Restores, hydrates, radiates', 'Light enough for every day'],
+    howToUse: 'Press 2–3 drops onto clean skin, morning and evening. Follow with moisturiser, and sunscreen in the morning.',
+    ingredients: 'Aqua, Gac aril extract, vitamin C, tocopherol (vitamin E), hyaluronic acid, squalane.',
     size: '30 ml',
-    pairsWith: ['antioxidant-gummies', 'spf-50-sunscreen'],
+    pairsWith: ['gac-radiance-moisturiser', 'spf-50-sunscreen'],
+  },
+  {
+    slug: 'gac-radiance-moisturiser',
+    name: 'Gac Radiance Moisturiser',
+    category: 'skincare',
+    short: 'Brightening water cream that nourishes and hydrates',
+    description: [
+      'Our Gac Brightening Water Cream: a 50 g moisturiser made with Gac fruit to nourish, hydrate and bring out your glow.',
+      'It is the step after the Glow Serum. Use it morning and night, with sunscreen on top in the day.',
+    ],
+    price: 69,
+    goals: ['skin'],
+    rating: 0,
+    reviews: 0,
+    visual: 'cream',
+    benefits: ['Nourishes and hydrates', 'Brightening water cream', 'Made with Gac fruit', 'Follows the Glow Serum'],
+    howToUse: 'Smooth a small amount over clean face and neck, morning and evening, after the serum. In the day, finish with sunscreen.',
+    ingredients: 'Gac fruit extract. Full ingredient list to be added from the pack.',
+    size: '50 g',
+    pairsWith: ['revitalizing-anti-aging-serum', 'spf-50-sunscreen'],
   },
   {
     slug: 'gac-fruit-paste',
@@ -284,7 +304,7 @@ export const PRODUCTS: Product[] = [
     slug: 'inside-out-glow-set',
     name: 'Inside-Out Glow Set',
     category: 'bundles',
-    short: 'Anti-Aging Serum + Antioxidant Gummies',
+    short: 'Glow Serum + Antioxidant Gummies',
     description: [
       'Care for your skin from both sides: gummies for the inside, serum for the outside.',
       'Save compared with buying them separately.',
